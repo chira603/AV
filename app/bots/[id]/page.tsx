@@ -1,13 +1,18 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { Container, Button, GlassmorphicCard, Badge } from '@/components/Common';
 import { TRADING_BOTS } from '@/lib/constants';
 import { formatCurrency } from '@/lib/utils';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-export default function BotDetailsPage({ params }: { params: { id: string } }) {
-  const bot = TRADING_BOTS.find((b) => b.id === params.id);
+export function generateStaticParams() {
+  return TRADING_BOTS.map((bot) => ({ id: bot.id }));
+}
+
+export default async function BotDetailsPage(props: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await props.params;
+  const bot = TRADING_BOTS.find((b) => b.id === id);
 
   if (!bot) {
     return (
@@ -41,11 +46,7 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
     <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
       <Container>
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
-        >
+        <div className="mb-12">
           <Link
             href="/bots"
             className="mb-6 inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors"
@@ -55,18 +56,14 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
 
           <h1 className="mb-4 text-5xl font-bold text-white">{bot.name}</h1>
           <p className="text-xl text-gray-400">{bot.description}</p>
-        </motion.div>
+        </div>
 
         {/* Grid Layout */}
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Strategy Overview */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <GlassmorphicCard className="p-8">
                 <h2 className="mb-6 text-2xl font-bold text-white">Strategy Overview</h2>
                 <div className="space-y-4">
@@ -80,14 +77,10 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
                   </div>
                 </div>
               </GlassmorphicCard>
-            </motion.div>
+            </div>
 
             {/* Performance Metrics */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <GlassmorphicCard className="p-8">
                 <h2 className="mb-6 text-2xl font-bold text-white">Performance Dashboard</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -109,14 +102,10 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
                   </div>
                 </div>
               </GlassmorphicCard>
-            </motion.div>
+            </div>
 
             {/* Trade Statistics */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <GlassmorphicCard className="p-8">
                 <h2 className="mb-6 text-2xl font-bold text-white">Trade Statistics</h2>
                 <div className="grid gap-4 sm:grid-cols-3">
@@ -137,17 +126,13 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
                   </div>
                 </div>
               </GlassmorphicCard>
-            </motion.div>
+            </div>
           </div>
 
           {/* Sidebar */}
           <div className="space-y-8">
             {/* Key Info Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <GlassmorphicCard className="p-8 sticky top-28">
                 <h3 className="mb-6 text-xl font-bold text-white">Key Information</h3>
                 <div className="space-y-4">
@@ -174,7 +159,7 @@ export default function BotDetailsPage({ params }: { params: { id: string } }) {
                   </Button>
                 </div>
               </GlassmorphicCard>
-            </motion.div>
+            </div>
           </div>
         </div>
       </Container>

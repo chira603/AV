@@ -4,25 +4,27 @@ import React, { useEffect, useRef } from "react";
 
 const PARTICLE_COUNT = 120;
 
-export default function Particles(): JSX.Element {
+export default function Particles() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const canvasEl = canvas;
+    const ctx = canvasEl.getContext("2d");
     if (!ctx) return;
+    const ctxEl = ctx;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = (canvasEl.width = window.innerWidth);
+    let height = (canvasEl.height = window.innerHeight);
 
     const dpi = Math.max(1, window.devicePixelRatio || 1);
     canvas.width = Math.floor(width * dpi);
     canvas.height = Math.floor(height * dpi);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
-    ctx.scale(dpi, dpi);
+    ctxEl.scale(dpi, dpi);
 
     type Particle = {
       x: number;
@@ -76,11 +78,11 @@ export default function Particles(): JSX.Element {
       width = window.innerWidth;
       height = window.innerHeight;
       const dpi = Math.max(1, window.devicePixelRatio || 1);
-      canvas.width = Math.floor(width * dpi);
-      canvas.height = Math.floor(height * dpi);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.scale(dpi, dpi);
+      canvasEl.width = Math.floor(width * dpi);
+      canvasEl.height = Math.floor(height * dpi);
+      canvasEl.style.width = `${width}px`;
+      canvasEl.style.height = `${height}px`;
+      ctxEl.scale(dpi, dpi);
     }
 
     // track pointer for subtle parallax/repel; also support pointer-based bursts
@@ -97,7 +99,7 @@ export default function Particles(): JSX.Element {
     window.addEventListener('pointerdown', onPointerDown);
 
     function draw() {
-      ctx.clearRect(0, 0, width, height);
+      ctxEl.clearRect(0, 0, width, height);
 
       // read CSS variable color for particles
       const css = getComputedStyle(document.documentElement);
@@ -133,20 +135,20 @@ export default function Particles(): JSX.Element {
         if (p.y > height + 10) p.y = -10;
 
         // glow + gradient fill
-        ctx.save();
-        ctx.beginPath();
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+        ctxEl.save();
+        ctxEl.beginPath();
+        const g = ctxEl.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
         const base = hexToRgba(gold.trim() || "#ffd700", Math.min(1, p.alpha));
         g.addColorStop(0, base);
         g.addColorStop(0.4, hexToRgba(gold.trim() || "#ffd700", Math.min(0.6, p.alpha * 0.7)));
         g.addColorStop(1, hexToRgba('#ffffff', 0));
-        ctx.fillStyle = g;
-        ctx.shadowBlur = Math.min(40, p.r * 6);
-        ctx.shadowColor = base;
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        ctxEl.fillStyle = g;
+        ctxEl.shadowBlur = Math.min(40, p.r * 6);
+        ctxEl.shadowColor = base;
+        ctxEl.globalCompositeOperation = 'lighter';
+        ctxEl.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctxEl.fill();
+        ctxEl.restore();
       }
 
       // draw connecting lines for nearby particles
@@ -159,12 +161,12 @@ export default function Particles(): JSX.Element {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 100) {
             const alpha = 0.12 * (1 - dist / 100) * ((a.alpha + b.alpha) / 2);
-            ctx.strokeStyle = hexToRgba(gold.trim() || "#ffd700", alpha);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+            ctxEl.strokeStyle = hexToRgba(gold.trim() || "#ffd700", alpha);
+            ctxEl.lineWidth = 1;
+            ctxEl.beginPath();
+            ctxEl.moveTo(a.x, a.y);
+            ctxEl.lineTo(b.x, b.y);
+            ctxEl.stroke();
           }
         }
       }
