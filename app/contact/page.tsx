@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Container, GlassmorphicCard, SectionTitle, Button } from '@/components/Common';
 import { Mail, MessageSquare, Phone, Globe, MapPin, Send } from 'lucide-react';
+import Loader from '@/components/Loader';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -34,14 +35,14 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
+    <section className="min-h-screen trading-bg py-20">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <SectionTitle>Get In Touch</SectionTitle>
-          <p className="mb-16 max-w-3xl text-center text-lg text-gray-400 mx-auto">
+          <p className="mb-16 max-w-3xl text-center text-lg text-muted mx-auto">
             Have questions? Our dedicated support team is here to help. Reach out through any channel that works best for you.
           </p>
         </motion.div>
@@ -54,17 +55,17 @@ export default function ContactPage() {
             viewport={{ once: true }}
           >
             <GlassmorphicCard className="h-full p-8">
-              <h3 className="mb-8 text-xl font-bold text-white">Contact Information</h3>
+              <h3 className="mb-8 text-xl font-bold text-foreground">Contact Information</h3>
 
               <div className="space-y-6">
                 {/* Email */}
                 <div className="flex gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gold-500/20">
-                    <Mail size={24} className="text-gold-400" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent-green/10">
+                    <Mail size={24} className="text-accent-green" />
                   </div>
                   <div>
-                    <p className="font-semibold text-white mb-1">Email</p>
-                    <a href="mailto:support@algovortex.com" className="text-gray-400 hover:text-gold-400 transition-colors">
+                    <p className="font-semibold text-foreground mb-1">Email</p>
+                    <a href="mailto:support@algovortex.com" className="text-muted hover:text-accent-green transition-colors">
                       support@algovortex.com
                     </a>
                   </div>
@@ -72,12 +73,12 @@ export default function ContactPage() {
 
                 {/* WhatsApp */}
                 <div className="flex gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-500/20">
-                    <Phone size={24} className="text-green-400" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent-green/10">
+                    <Phone size={24} className="text-accent-green" />
                   </div>
                   <div>
-                    <p className="font-semibold text-white mb-1">WhatsApp</p>
-                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
+                    <p className="font-semibold text-foreground mb-1">WhatsApp</p>
+                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-accent-green transition-colors">
                       +1 (234) 567-890
                     </a>
                   </div>
@@ -85,12 +86,12 @@ export default function ContactPage() {
 
                 {/* Telegram */}
                 <div className="flex gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/20">
-                    <MessageSquare size={24} className="text-blue-400" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent-green/10">
+                    <MessageSquare size={24} className="text-accent-green" />
                   </div>
                   <div>
-                    <p className="font-semibold text-white mb-1">Telegram</p>
-                    <a href="https://t.me/algovortex" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                    <p className="font-semibold text-foreground mb-1">Telegram</p>
+                    <a href="https://t.me/algovortex" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-accent-green transition-colors">
                       @algovortex
                     </a>
                   </div>
@@ -98,17 +99,17 @@ export default function ContactPage() {
               </div>
 
               {/* Social Links */}
-              <div className="mt-8 border-t border-white/10 pt-8">
-                <p className="font-semibold text-white mb-4">Follow Us</p>
+              <div className="mt-8 border-t border-subtle pt-8">
+                <p className="font-semibold text-foreground mb-4">Follow Us</p>
                 <div className="grid grid-cols-3 gap-3">
-                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                    <Globe size={20} className="text-gray-400" />
+                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-panel hover:brightness-105 transition-colors">
+                    <Globe size={20} className="text-muted" />
                   </a>
-                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                    <MapPin size={20} className="text-gray-400" />
+                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-panel hover:brightness-105 transition-colors">
+                    <MapPin size={20} className="text-muted" />
                   </a>
-                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                    <Send size={20} className="text-gray-400" />
+                  <a href="#" className="flex items-center justify-center h-10 rounded-lg bg-panel hover:brightness-105 transition-colors">
+                    <Send size={20} className="text-muted" />
                   </a>
                 </div>
               </div>
@@ -123,32 +124,32 @@ export default function ContactPage() {
             viewport={{ once: true }}
           >
             <GlassmorphicCard className="p-8">
-              <h3 className="mb-6 text-xl font-bold text-white">Send us a Message</h3>
+              <h3 className="mb-6 text-xl font-bold text-foreground">Send us a Message</h3>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name & Email Row */}
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-semibold text-white mb-2">Name *</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Name *</label>
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-gold-500/50 focus:outline-none focus:bg-white/10"
+                      className="w-full rounded-lg border border-subtle robotic-panel px-4 py-3 text-foreground placeholder-muted transition-colors focus:border-accent-green focus:outline-none"
                       placeholder="Your name"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-white mb-2">Email *</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Email *</label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-gold-500/50 focus:outline-none focus:bg-white/10"
+                      className="w-full rounded-lg border border-subtle robotic-panel px-4 py-3 text-foreground placeholder-muted transition-colors focus:border-accent-green focus:outline-none"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -157,24 +158,24 @@ export default function ContactPage() {
                 {/* Phone & Subject Row */}
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-semibold text-white mb-2">Phone</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Phone</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-gold-500/50 focus:outline-none focus:bg-white/10"
+                      className="w-full rounded-lg border border-subtle robotic-panel px-4 py-3 text-foreground placeholder-muted transition-colors focus:border-accent-green focus:outline-none"
                       placeholder="+1 (234) 567-890"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-white mb-2">Subject *</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Subject *</label>
                     <select
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white transition-colors focus:border-gold-500/50 focus:outline-none focus:bg-white/10"
+                      className="w-full rounded-lg border border-subtle robotic-panel px-4 py-3 text-foreground transition-colors focus:border-accent-green focus:outline-none"
                     >
                       <option value="">Select subject</option>
                       <option value="support">Technical Support</option>
@@ -188,39 +189,34 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-semibold text-white mb-2">Message *</label>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Message *</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-gold-500/50 focus:outline-none focus:bg-white/10 resize-none"
+                    className="w-full rounded-lg border border-subtle robotic-panel px-4 py-3 text-foreground placeholder-muted transition-colors focus:border-accent-green focus:outline-none resize-none"
                     placeholder="Tell us how we can help..."
                   />
                 </div>
 
                 {/* Submit Status */}
                 {submitStatus === 'success' && (
-                  <div className="rounded-lg bg-green-500/20 border border-green-500/30 p-4">
-                    <p className="text-green-400 font-semibold">✓ Message sent successfully! We will get back to you soon.</p>
+                  <div className="rounded-lg bg-accent-green/20 border border-accent-green/30 p-4">
+                    <p className="text-accent-green font-semibold">✓ Message sent successfully! We will get back to you soon.</p>
                   </div>
                 )}
 
                 {submitStatus === 'error' && (
-                  <div className="rounded-lg bg-red-500/20 border border-red-500/30 p-4">
-                    <p className="text-red-400 font-semibold">✗ Error sending message. Please try again.</p>
+                  <div className="rounded-lg bg-accent-red/20 border border-accent-red/30 p-4">
+                    <p className="text-accent-red font-semibold">✗ Error sending message. Please try again.</p>
                   </div>
                 )}
 
                 {/* Submit Button */}
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                >
-                  {submitStatus === 'loading' ? 'Sending...' : 'Send Message'}
+                <Button type="submit" variant="primary" size="lg" className="w-full">
+                  {submitStatus === 'loading' ? <Loader /> : 'Send Message'}
                 </Button>
               </form>
             </GlassmorphicCard>

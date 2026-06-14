@@ -112,7 +112,7 @@ export const Navigation: React.FC = () => {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white"
+              className="text-foreground hover:text-accent-green"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -121,7 +121,7 @@ export const Navigation: React.FC = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="border-t border-white/10 py-4 md:hidden">
+          <div className="border-t border-subtle py-4 md:hidden">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
@@ -149,18 +149,18 @@ export const Footer: React.FC = () => {
           {/* Company Info */}
           <div>
             <h3 className="mb-4 text-lg font-bold accent-green">ALGOVORTEX</h3>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-muted">
               Your Smart Trading Partner. Advanced algorithmic trading solutions for modern traders.
             </p>
-            <p className="mt-2 text-xs text-gray-500">© {currentYear} All rights reserved.</p>
+            <p className="mt-2 text-xs text-muted">© {currentYear} All rights reserved.</p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h4 className="mb-4 font-semibold accent-green">Products</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
+            <ul className="space-y-2 text-sm text-muted">
               <li>
-                <Link href="/bots" className="transition-colors hover:text-gold-400">
+                <Link href="/bots" className="transition-colors hover:text-accent-green">
                   Trading Bots
                 </Link>
               </li>
@@ -180,9 +180,9 @@ export const Footer: React.FC = () => {
           {/* Resources */}
           <div>
             <h4 className="mb-4 font-semibold accent-green">Resources</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
+            <ul className="space-y-2 text-sm text-muted">
               <li>
-                <Link href="/backtest" className="transition-colors hover:text-gold-400">
+                <Link href="/backtest" className="transition-colors hover:text-accent-green">
                   Backtest Reports
                 </Link>
               </li>
@@ -202,9 +202,9 @@ export const Footer: React.FC = () => {
           {/* Support */}
           <div>
             <h4 className="mb-4 font-semibold accent-green">Support</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
+            <ul className="space-y-2 text-sm text-muted">
               <li>
-                <Link href="/contact" className="transition-colors hover:text-gold-400">
+                <Link href="/contact" className="transition-colors hover:text-accent-green">
                   Contact Us
                 </Link>
               </li>
@@ -223,22 +223,22 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Social Links */}
-        <div className="border-t border-white/10 pt-8">
+        <div className="border-t border-subtle pt-8">
           <div className="mb-4 flex justify-center space-x-6">
-            <a href="#" className="text-gray-400 transition-colors hover:text-gold-400">
+            <a href="#" className="text-muted transition-colors hover:text-accent-green">
               <span className="text-sm">Telegram</span>
             </a>
-            <a href="#" className="text-gray-400 transition-colors hover:text-gold-400">
+            <a href="#" className="text-muted transition-colors hover:text-accent-green">
               <span className="text-sm">Instagram</span>
             </a>
-            <a href="#" className="text-gray-400 transition-colors hover:text-gold-400">
+            <a href="#" className="text-muted transition-colors hover:text-accent-green">
               <span className="text-sm">Facebook</span>
             </a>
-            <a href="#" className="text-gray-400 transition-colors hover:text-gold-400">
+            <a href="#" className="text-muted transition-colors hover:text-accent-green">
               <span className="text-sm">YouTube</span>
             </a>
           </div>
-          <p className="text-center text-xs text-gray-500">
+          <p className="text-center text-xs text-muted">
             ⚠️ Risk Disclaimer: Trading involves substantial risk. Past performance does not guarantee future results.
           </p>
         </div>
