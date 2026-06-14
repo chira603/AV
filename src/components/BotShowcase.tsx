@@ -58,31 +58,31 @@ export const BotShowcaseSection: React.FC = () => {
             <motion.div key={bot.id} variants={itemVariants}>
               <GlassmorphicCard className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:border-gold-500/50">
                 {/* Header with gradient */}
-                <div className="border-b border-white/10 bg-gradient-to-r from-gold-500/10 to-blue-500/10 p-6 pb-4">
-                  <h3 className="mb-2 text-xl font-bold text-white">{bot.name}</h3>
-                  <p className="text-sm text-gray-400">{bot.strategyType}</p>
+                <div className="border-b border-subtle robotic-panel p-6 pb-4">
+                  <h3 className="mb-2 text-xl font-bold text-foreground">{bot.name}</h3>
+                  <p className="text-sm text-muted">{bot.strategyType}</p>
                 </div>
 
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="mb-4 flex-1 text-sm text-gray-300">{bot.description}</p>
+                  <p className="mb-4 flex-1 text-sm text-muted">{bot.description}</p>
 
                   <div className="mb-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-500">RISK LEVEL</span>
+                      <span className="text-xs text-muted">RISK LEVEL</span>
                       <Badge variant={getRiskColor(bot.riskLevel)}>
                         {bot.riskLevel}
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-500">MIN. CAPITAL</span>
-                      <span className="font-semibold text-gold-400">
+                      <span className="text-xs text-muted">MIN. CAPITAL</span>
+                      <span className="font-semibold text-accent-green">
                         {formatCurrency(bot.minimumCapital)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-500">PAIRS</span>
-                      <span className="text-sm text-white">{bot.pairsSupported.join(', ')}</span>
+                      <span className="text-xs text-muted">PAIRS</span>
+                      <span className="text-sm text-foreground">{bot.pairsSupported.join(', ')}</span>
                     </div>
                   </div>
 
@@ -155,12 +155,12 @@ export const TestimonialsSection: React.FC = () => {
                 <p className="mb-6 text-sm text-gray-300 italic">{testimonial.review}</p>
 
                 {/* Client Info */}
-                <div className="border-t border-white/10 pt-4">
-                  <p className="font-semibold text-white">{testimonial.name}</p>
-                  <p className="mb-3 text-xs text-gray-500">{testimonial.country}</p>
+                <div className="border-t border-subtle pt-4">
+                  <p className="font-semibold text-foreground">{testimonial.name}</p>
+                  <p className="mb-3 text-xs text-muted">{testimonial.country}</p>
                   {testimonial.profitChange && (
-                    <div className="inline-block rounded-lg bg-green-500/20 px-2 py-1">
-                      <p className="text-xs font-bold text-green-400">{testimonial.profitChange}</p>
+                    <div className="inline-block rounded-lg bg-accent-green/20 px-2 py-1">
+                      <p className="text-xs font-bold text-accent-green">{testimonial.profitChange}</p>
                     </div>
                   )}
                 </div>

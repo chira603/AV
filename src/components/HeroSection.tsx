@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-black via-black to-blue-950/20 pt-32 pb-20">
+    <section className="relative min-h-screen overflow-hidden trading-bg pt-32 pb-20">
       {/* Animated Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl opacity-50" />
@@ -44,21 +44,21 @@ export const HeroSection: React.FC = () => {
         >
           {/* Badge */}
           <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-block rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-2">
-              <p className="text-sm font-semibold text-gold-400">
-                🚀 Trusted by 100+ Active Traders
+            <div className="inline-block rounded-full border border-subtle bg-accent-green/10 px-4 py-2">
+              <p className="text-sm font-semibold text-accent-green">
+                🤖 Robotic Trading • Trusted by 100+ Traders
               </p>
             </div>
           </motion.div>
 
           {/* Main Headline */}
-          <motion.h1 variants={itemVariants} className="mb-6 text-5xl font-bold leading-tight sm:text-7xl">
+          <motion.h1 variants={itemVariants} className="mb-6 text-5xl font-bold leading-tight sm:text-7xl text-foreground">
             Trade Smarter With<br />
             <GradientText>Advanced Algorithmic Trading</GradientText>
           </motion.h1>
 
           {/* Subheadline */}
-          <motion.p variants={itemVariants} className="mb-8 max-w-2xl text-lg text-gray-400 sm:text-xl">
+          <motion.p variants={itemVariants} className="mb-8 max-w-2xl text-lg text-muted sm:text-xl">
             Professional Trading Bots, Real-Time Performance Tracking, Transparent Results, and Expert
             Support for Modern Traders.
           </motion.p>
@@ -84,17 +84,17 @@ export const HeroSection: React.FC = () => {
 
           {/* Stats */}
           <motion.div variants={itemVariants} className="mt-16 grid gap-8 sm:grid-cols-3">
-            <div className="rounded-lg border border-white/10 bg-white/5 px-6 py-4 backdrop-blur-xl">
-              <div className="text-3xl font-bold text-gold-400">5+</div>
-              <p className="text-sm text-gray-400">Years Experience</p>
+            <div className="rounded-lg border border-subtle robotic-panel px-6 py-4">
+              <div className="text-3xl font-bold text-accent-green">5+</div>
+              <p className="text-sm text-muted">Years Experience</p>
             </div>
-            <div className="rounded-lg border border-white/10 bg-white/5 px-6 py-4 backdrop-blur-xl">
-              <div className="text-3xl font-bold text-gold-400">100+</div>
-              <p className="text-sm text-gray-400">Active Clients</p>
+            <div className="rounded-lg border border-subtle robotic-panel px-6 py-4">
+              <div className="text-3xl font-bold text-accent-green">100+</div>
+              <p className="text-sm text-muted">Active Clients</p>
             </div>
-            <div className="rounded-lg border border-white/10 bg-white/5 px-6 py-4 backdrop-blur-xl">
-              <div className="text-3xl font-bold text-gold-400">24/5</div>
-              <p className="text-sm text-gray-400">Live Trading</p>
+            <div className="rounded-lg border border-subtle robotic-panel px-6 py-4">
+              <div className="text-3xl font-bold text-accent-green">24/5</div>
+              <p className="text-sm text-muted">Live Trading</p>
             </div>
           </motion.div>
         </motion.div>
@@ -105,15 +105,15 @@ export const HeroSection: React.FC = () => {
           animate={{ y: [0, 20, 0] }}
           transition={{ duration: 3, repeat: Infinity }}
         >
-          <div className="rounded-2xl border border-gold-500/20 bg-gradient-to-br from-gold-500/10 via-transparent to-blue-500/10 p-8 backdrop-blur-xl">
+          <div className="rounded-2xl border border-subtle robotic-panel p-8">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm text-gray-400">Live Equity Performance</p>
-              <div className="flex items-center gap-1 text-green-400">
+              <p className="text-sm text-muted">Live Equity Performance</p>
+              <div className="flex items-center gap-1 text-accent-green">
                 <TrendingUp size={16} />
                 <span>+23%</span>
               </div>
             </div>
-            <div className="h-24 rounded-lg bg-gradient-to-r from-blue-500/20 to-gold-500/20" />
+            <div className="h-24 rounded-lg bg-panel" />
           </div>
         </motion.div>
       </Container>

@@ -42,8 +42,8 @@ export const FeaturesSection: React.FC = () => {
             <motion.div key={index} variants={itemVariants}>
               <GlassmorphicCard className="h-full p-6">
                 <div className="mb-4 text-4xl">{feature.icon}</div>
-                <h3 className="mb-2 text-lg font-semibold text-white">{feature.title}</h3>
-                <p className="text-sm text-gray-400">{feature.description}</p>
+                <h3 className="mb-2 text-lg font-semibold text-foreground">{feature.title}</h3>
+                <p className="text-sm text-muted">{feature.description}</p>
               </GlassmorphicCard>
             </motion.div>
           ))}
@@ -88,12 +88,12 @@ export const ServicesSection: React.FC = () => {
         >
           {SERVICES.map((service, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <GlassmorphicCard className="group h-full p-8 transition-all duration-300 hover:border-gold-500/50">
+              <GlassmorphicCard className="group h-full p-8 transition-all duration-300">
                 <div className="mb-4 text-5xl">{service.icon}</div>
-                <h3 className="mb-3 text-xl font-semibold text-white transition-colors group-hover:text-gold-400">
+                <h3 className="mb-3 text-xl font-semibold text-foreground transition-colors group-hover:text-accent-green">
                   {service.title}
                 </h3>
-                <p className="text-gray-400">{service.description}</p>
+                <p className="text-muted">{service.description}</p>
               </GlassmorphicCard>
             </motion.div>
           ))}

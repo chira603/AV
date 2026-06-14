@@ -134,6 +134,16 @@ body {
 .accent-green { color: var(--accent-green); }
 .accent-red { color: var(--accent-red); }
 
+/* Utility mappings to CSS variables for components using Tailwind classes */
+.text-foreground { color: var(--foreground) !important; }
+.text-muted { color: rgba(230, 238, 248, 0.6) !important; }
+.bg-panel { background-color: var(--panel) !important; }
+.border-subtle { border-color: rgba(255,255,255,0.04) !important; }
+.text-accent-green { color: var(--accent-green) !important; }
+.text-accent-red { color: var(--accent-red) !important; }
+.bg-accent-green { background-color: var(--accent-green) !important; color: #021409 !important; }
+.bg-accent-red { background-color: var(--accent-red) !important; color: #2b0000 !important; }
+
 /* Navigation link underline animation */
 .nav-link {
   position: relative;

@@ -8,7 +8,7 @@ export const Container: React.FC<{ children: ReactNode; className?: string }> = 
 );
 
 export const GradientText: React.FC<{ children: ReactNode }> = ({ children }) => (
-  <span className="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent">
+  <span className="bg-gradient-to-r from-[var(--accent-green)] via-[var(--gold)] to-[var(--accent-red)] bg-clip-text text-transparent">
     {children}
   </span>
 );
@@ -18,11 +18,7 @@ export const GlassmorphicCard: React.FC<{
   className?: string;
   hover?: boolean;
 }> = ({ children, className = '', hover = true }) => (
-  <div
-    className={`rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl ${
-      hover ? 'transition-all duration-300 hover:border-gold-500/50 hover:bg-white/10' : ''
-    } ${className}`}
-  >
+  <div className={`rounded-2xl border border-subtle robotic-panel ${hover ? 'transition-all duration-300 hover:border-accent-green hover:shadow-[0_8px_40px_rgba(0,230,118,0.06)]' : ''} ${className}`}>
     {children}
   </div>
 );
@@ -50,9 +46,9 @@ export const Button: React.FC<{
     'font-semibold rounded-lg transition-all duration-300 inline-flex items-center justify-center';
 
   const variants = {
-    primary: 'bg-gradient-to-r from-gold-500 to-gold-600 text-black hover:from-gold-400 hover:to-gold-500',
-    secondary: 'bg-white/10 text-white border border-white/20 hover:bg-white/20',
-    outline: 'border-2 border-gold-500 text-gold-400 hover:bg-gold-500/10',
+    primary: 'bg-accent-green text-black hover:brightness-95',
+    secondary: 'robotic-panel text-foreground border border-subtle hover:brightness-105',
+    outline: 'border-2 border-subtle text-foreground hover:bg-accent-green/10',
   };
 
   const sizes = {
@@ -81,9 +77,9 @@ export const Badge: React.FC<{ children: ReactNode; variant?: 'success' | 'warni
   variant = 'success',
 }) => {
   const variants = {
-    success: 'bg-green-500/20 text-green-400 border border-green-500/30',
-    warning: 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30',
-    danger: 'bg-red-500/20 text-red-400 border border-red-500/30',
+    success: 'bg-accent-green/20 text-accent-green border border-accent-green/30',
+    warning: 'bg-gold-300/20 text-gold-300 border border-gold-300/30',
+    danger: 'bg-accent-red/20 text-accent-red border border-accent-red/30',
   };
 
   return (
@@ -98,7 +94,7 @@ export const SectionTitle: React.FC<{ children: ReactNode; subtitle?: string }> 
   subtitle,
 }) => (
   <div className="mb-12 text-center">
-    <h2 className="mb-4 text-4xl font-bold text-white sm:text-5xl">{children}</h2>
-    {subtitle && <p className="text-lg text-gray-400">{subtitle}</p>}
+    <h2 className="mb-4 text-4xl font-bold text-foreground sm:text-5xl">{children}</h2>
+    {subtitle && <p className="text-lg text-muted">{subtitle}</p>}
   </div>
 );
