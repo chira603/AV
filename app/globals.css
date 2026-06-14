@@ -4,9 +4,12 @@
 
 :root {
   /* Default to light theme to avoid dark flash before JS runs */
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: #0f172a;
   --gold: #b7791f;
+  --accent-green: #00e676;
+  --accent-red: #ff4d4f;
+  --panel: #0b0f14;
 }
 
 * {
@@ -35,19 +38,22 @@ body {
 /* Trading background variants for light/dark themes */
 .trading-bg {
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .theme-dark .trading-bg {
+  /* Robotic trading background: dark panel with subtle candlestick SVG texture */
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(255,215,0,0.06), transparent 8%),
-    linear-gradient(120deg, rgba(12,14,28,0.6), rgba(8,10,20,0.6));
+    radial-gradient(circle at 10% 10%, rgba(0,230,118,0.02), transparent 8%),
+    linear-gradient(120deg, rgba(3,6,12,0.9), rgba(6,10,18,0.9)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect fill='transparent' width='120' height='120'/><g><rect x='8' y='40' width='8' height='28' fill='%2300e676' opacity='0.10'/><rect x='26' y='30' width='8' height='48' fill='%23ff4d4f' opacity='0.10'/><rect x='44' y='50' width='8' height='18' fill='%2300e676' opacity='0.10'/><rect x='62' y='35' width='8' height='42' fill='%23ff4d4f' opacity='0.10'/><rect x='80' y='28' width='8' height='50' fill='%2300e676' opacity='0.10'/></g></svg>");
+  background-size: auto, auto, 240px 240px;
 }
 
 .theme-light .trading-bg {
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(183,121,31,0.06), transparent 8%),
-    linear-gradient(120deg, rgba(248,250,252,0.6), rgba(240,243,245,0.6));
+    radial-gradient(circle at 10% 10%, rgba(183,121,31,0.03), transparent 8%),
+    linear-gradient(120deg, rgba(255,255,255,0.95), rgba(250,250,250,0.95));
 }
 
 .trading-bg::before {
@@ -70,13 +76,16 @@ body {
 
 /* theme-specific variables */
 .theme-dark {
-  --background: #05060a;
-  --foreground: #e6eef8;
+  --background: #06080c;
+  --foreground: #e6fff6;
   --gold: #ffd700;
+  --accent-green: #00e676;
+  --accent-red: #ff4d4f;
+  --panel: #0b1620;
 }
 
 .theme-light {
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: #0f172a;
   --gold: #b7791f;
 }
@@ -86,6 +95,44 @@ body {
   color: var(--foreground);
   transition: background-color 220ms ease, color 220ms ease;
 }
+
+/* Site navigation and common UI overrides to adopt robotic trading style */
+.site-nav {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  color: var(--accent-green);
+  font-weight: 800;
+}
+
+.nav-link {
+  color: var(--foreground);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--accent-green);
+}
+
+.theme-toggle {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--foreground);
+}
+
+.robotic-panel {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 30px rgba(2,6,12,0.6);
+  color: var(--foreground);
+}
+
+/* Accent helper classes */
+.accent-green { color: var(--accent-green); }
+.accent-red { color: var(--accent-red); }
 
 /* Navigation link underline animation */
 .nav-link {

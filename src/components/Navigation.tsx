@@ -35,12 +35,12 @@ export const Navigation: React.FC = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+    <nav className="site-nav sticky top-0 z-50">
       <Container>
         <div className="flex items-center justify-between py-4">
           <Link href="/" className="flex items-center space-x-2">
             <Image src="/logo.png" alt="AlgoVortex" width={40} height={40} className="h-10 w-10" />
-            <span className="text-2xl font-bold text-white">ALGOVORTEX</span>
+            <span className="text-2xl font-bold brand">ALGOVORTEX</span>
           </Link>
 
           {/* Desktop Menu */}
@@ -50,7 +50,7 @@ export const Navigation: React.FC = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="nav-link text-gray-300 transition-colors duration-300 hover:text-gold-400"
+                  className="nav-link transition-colors duration-300"
                 >
                   {item.label}
                 </Link>
@@ -126,7 +126,7 @@ export const Navigation: React.FC = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block py-2 text-gray-300 transition-colors duration-300 hover:text-gold-400"
+                className="block py-2 nav-link transition-colors duration-300"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
@@ -143,12 +143,12 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-black/50 py-12 backdrop-blur-xl">
+    <footer className="site-footer robotic-panel py-12">
       <Container>
         <div className="grid gap-8 md:grid-cols-4 mb-8">
           {/* Company Info */}
           <div>
-            <h3 className="mb-4 text-lg font-bold text-white">ALGOVORTEX</h3>
+            <h3 className="mb-4 text-lg font-bold accent-green">ALGOVORTEX</h3>
             <p className="text-sm text-gray-400">
               Your Smart Trading Partner. Advanced algorithmic trading solutions for modern traders.
             </p>
@@ -157,7 +157,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="mb-4 font-semibold text-white">Products</h4>
+            <h4 className="mb-4 font-semibold accent-green">Products</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
                 <Link href="/bots" className="transition-colors hover:text-gold-400">
@@ -179,7 +179,7 @@ export const Footer: React.FC = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="mb-4 font-semibold text-white">Resources</h4>
+            <h4 className="mb-4 font-semibold accent-green">Resources</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
                 <Link href="/backtest" className="transition-colors hover:text-gold-400">
@@ -201,7 +201,7 @@ export const Footer: React.FC = () => {
 
           {/* Support */}
           <div>
-            <h4 className="mb-4 font-semibold text-white">Support</h4>
+            <h4 className="mb-4 font-semibold accent-green">Support</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
                 <Link href="/contact" className="transition-colors hover:text-gold-400">

@@ -18,7 +18,7 @@ jobs:
       - run: npm run build -- --no-lint
       - run: npm run export
       - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v1
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
