@@ -8,8 +8,7 @@ import { Container } from './Common';
 
 export const Navigation: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  const logoSrc = `${basePath}/logo.png`;
+  const logoSrc = "/AV/logo.png";
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
