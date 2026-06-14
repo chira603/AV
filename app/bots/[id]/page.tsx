@@ -16,10 +16,10 @@ export default async function BotDetailsPage(props: {
 
   if (!bot) {
     return (
-      <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
+      <section className="min-h-screen trading-bg py-20">
         <Container>
           <div className="text-center">
-            <h1 className="mb-4 text-4xl font-bold text-white">Bot Not Found</h1>
+            <h1 className="mb-4 text-4xl font-bold text-foreground">Bot Not Found</h1>
             <Link href="/bots">
               <Button variant="primary">Back to Bots</Button>
             </Link>
@@ -43,19 +43,19 @@ export default async function BotDetailsPage(props: {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
+    <section className="min-h-screen trading-bg py-20">
       <Container>
         {/* Header */}
         <div className="mb-12">
           <Link
             href="/bots"
-            className="mb-6 inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors"
+            className="mb-6 inline-flex items-center gap-2 text-accent-green hover:text-accent-green/80 transition-colors"
           >
             <ArrowLeft size={20} /> Back to Bots
           </Link>
 
-          <h1 className="mb-4 text-5xl font-bold text-white">{bot.name}</h1>
-          <p className="text-xl text-gray-400">{bot.description}</p>
+          <h1 className="mb-4 text-5xl font-bold text-foreground">{bot.name}</h1>
+          <p className="text-xl text-muted">{bot.description}</p>
         </div>
 
         {/* Grid Layout */}
@@ -65,15 +65,15 @@ export default async function BotDetailsPage(props: {
             {/* Strategy Overview */}
             <div>
               <GlassmorphicCard className="p-8">
-                <h2 className="mb-6 text-2xl font-bold text-white">Strategy Overview</h2>
+                <h2 className="mb-6 text-2xl font-bold text-foreground">Strategy Overview</h2>
                 <div className="space-y-4">
-                  <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-sm text-gray-500 uppercase mb-2">Strategy Type</p>
-                    <p className="text-xl font-semibold text-gold-400">{bot.strategyType}</p>
+                  <div className="rounded-lg robotic-panel p-4">
+                    <p className="text-sm text-muted uppercase mb-2">Strategy Type</p>
+                    <p className="text-xl font-semibold text-accent-green">{bot.strategyType}</p>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-sm text-gray-500 uppercase mb-2">Supported Pairs</p>
-                    <p className="text-lg font-semibold text-white">{bot.pairsSupported.join(', ')}</p>
+                  <div className="rounded-lg robotic-panel p-4">
+                    <p className="text-sm text-muted uppercase mb-2">Supported Pairs</p>
+                    <p className="text-lg font-semibold text-foreground">{bot.pairsSupported.join(', ')}</p>
                   </div>
                 </div>
               </GlassmorphicCard>
@@ -82,23 +82,23 @@ export default async function BotDetailsPage(props: {
             {/* Performance Metrics */}
             <div>
               <GlassmorphicCard className="p-8">
-                <h2 className="mb-6 text-2xl font-bold text-white">Performance Dashboard</h2>
+                <h2 className="mb-6 text-2xl font-bold text-foreground">Performance Dashboard</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 p-6 border border-green-500/30">
-                    <p className="text-sm text-gray-400 mb-2">Today&apos;s PNL</p>
-                    <p className="text-3xl font-bold text-green-400">+$245.50</p>
+                  <div className="rounded-lg bg-accent-green/10 p-6 border border-accent-green/30">
+                    <p className="text-sm text-muted mb-2">Today&apos;s PNL</p>
+                    <p className="text-3xl font-bold text-accent-green">+$245.50</p>
                   </div>
-                  <div className="rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-6 border border-blue-500/30">
-                    <p className="text-sm text-gray-400 mb-2">Weekly PNL</p>
-                    <p className="text-3xl font-bold text-blue-400">+$1,850.75</p>
+                  <div className="rounded-lg bg-accent-green/10 p-6 border border-accent-green/30">
+                    <p className="text-sm text-muted mb-2">Weekly PNL</p>
+                    <p className="text-3xl font-bold text-accent-green">+$1,850.75</p>
                   </div>
-                  <div className="rounded-lg bg-gradient-to-br from-purple-500/20 to-pink-500/20 p-6 border border-purple-500/30">
-                    <p className="text-sm text-gray-400 mb-2">Monthly PNL</p>
-                    <p className="text-3xl font-bold text-purple-400">+$5,240.00</p>
+                  <div className="rounded-lg bg-accent-green/10 p-6 border border-accent-green/30">
+                    <p className="text-sm text-muted mb-2">Monthly PNL</p>
+                    <p className="text-3xl font-bold text-accent-green">+$5,240.00</p>
                   </div>
-                  <div className="rounded-lg bg-gradient-to-br from-gold-500/20 to-yellow-500/20 p-6 border border-gold-500/30">
-                    <p className="text-sm text-gray-400 mb-2">Net Profit</p>
-                    <p className="text-3xl font-bold text-gold-400">+$18,500</p>
+                  <div className="rounded-lg bg-accent-green/10 p-6 border border-accent-green/30">
+                    <p className="text-sm text-muted mb-2">Net Profit</p>
+                    <p className="text-3xl font-bold text-accent-green">+$18,500</p>
                   </div>
                 </div>
               </GlassmorphicCard>
@@ -107,22 +107,22 @@ export default async function BotDetailsPage(props: {
             {/* Trade Statistics */}
             <div>
               <GlassmorphicCard className="p-8">
-                <h2 className="mb-6 text-2xl font-bold text-white">Trade Statistics</h2>
+                <h2 className="mb-6 text-2xl font-bold text-foreground">Trade Statistics</h2>
                 <div className="grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-sm text-gray-500 uppercase mb-3">Win Rate</p>
-                    <p className="text-2xl font-bold text-white">72%</p>
-                    <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
-                      <div className="h-full w-[72%] bg-gradient-to-r from-green-500 to-emerald-500" />
+                  <div className="rounded-lg robotic-panel p-4">
+                    <p className="text-sm text-muted uppercase mb-3">Win Rate</p>
+                    <p className="text-2xl font-bold text-accent-green">72%</p>
+                    <div className="mt-2 h-2 rounded-full bg-subtle overflow-hidden">
+                      <div className="h-full w-[72%] bg-accent-green" />
                     </div>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-sm text-gray-500 uppercase mb-3">Profit Factor</p>
-                    <p className="text-2xl font-bold text-white">2.45</p>
+                  <div className="rounded-lg robotic-panel p-4">
+                    <p className="text-sm text-muted uppercase mb-3">Profit Factor</p>
+                    <p className="text-2xl font-bold text-accent-green">2.45</p>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-sm text-gray-500 uppercase mb-3">Max Drawdown</p>
-                    <p className="text-2xl font-bold text-white">8.5%</p>
+                  <div className="rounded-lg robotic-panel p-4">
+                    <p className="text-sm text-muted uppercase mb-3">Max Drawdown</p>
+                    <p className="text-2xl font-bold text-accent-red">8.5%</p>
                   </div>
                 </div>
               </GlassmorphicCard>
@@ -134,22 +134,22 @@ export default async function BotDetailsPage(props: {
             {/* Key Info Card */}
             <div>
               <GlassmorphicCard className="p-8 sticky top-28">
-                <h3 className="mb-6 text-xl font-bold text-white">Key Information</h3>
+                <h3 className="mb-6 text-xl font-bold text-foreground">Key Information</h3>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-sm text-gray-500 uppercase mb-2">Risk Level</p>
+                    <p className="text-sm text-muted uppercase mb-2">Risk Level</p>
                     <Badge variant={getRiskColor(bot.riskLevel)}>
                       {bot.riskLevel}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 uppercase mb-2">Minimum Capital</p>
-                    <p className="text-2xl font-bold text-gold-400">
+                    <p className="text-sm text-muted uppercase mb-2">Minimum Capital</p>
+                    <p className="text-2xl font-bold text-accent-green">
                       {formatCurrency(bot.minimumCapital)}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-4 my-4">
-                    <p className="text-sm text-gray-400">Status: <span className="text-green-400 font-semibold">Active</span></p>
+                  <div className="rounded-lg robotic-panel p-4 my-4">
+                    <p className="text-sm text-muted">Status: <span className="text-accent-green font-semibold">Active</span></p>
                   </div>
                   <Button variant="primary" size="lg" className="w-full">
                     Get Started

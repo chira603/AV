@@ -70,14 +70,14 @@ export default function BacktestPage() {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
+    <section className="min-h-screen trading-bg py-20">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <SectionTitle>Backtest Reports</SectionTitle>
-          <p className="mb-16 max-w-3xl text-center text-lg text-gray-400 mx-auto">
+          <p className="mb-16 max-w-3xl text-center text-lg text-muted mx-auto">
             Review comprehensive historical strategy performance with detailed analysis and statistics.
           </p>
         </motion.div>
@@ -92,44 +92,44 @@ export default function BacktestPage() {
         >
           {backtestReports.map((report) => (
             <motion.div key={report.id} variants={itemVariants}>
-              <GlassmorphicCard className="h-full overflow-hidden hover:border-gold-500/50 transition-all flex flex-col">
+              <GlassmorphicCard className="h-full overflow-hidden hover:border-accent-green/50 transition-all flex flex-col">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-gold-500/10 to-blue-500/10 border-b border-white/10 p-6">
-                  <h3 className="text-xl font-bold text-white mb-1">{report.botName}</h3>
-                  <p className="text-sm text-gray-400">{report.period}</p>
+                <div className="bg-gradient-to-r from-accent-green/10 to-accent-red/10 border-b border-subtle p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-1">{report.botName}</h3>
+                  <p className="text-sm text-muted">{report.period}</p>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 p-6 space-y-4">
                   {/* Main Metrics */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="rounded-lg bg-white/5 p-4">
-                      <p className="text-xs text-gray-500 uppercase mb-2">Total Trades</p>
-                      <p className="text-2xl font-bold text-white">{report.trades}</p>
+                    <div className="rounded-lg robotic-panel p-4">
+                      <p className="text-xs text-muted uppercase mb-2">Total Trades</p>
+                      <p className="text-2xl font-bold text-foreground">{report.trades}</p>
                     </div>
-                    <div className="rounded-lg bg-white/5 p-4">
-                      <p className="text-xs text-gray-500 uppercase mb-2">Win Rate</p>
-                      <p className="text-2xl font-bold text-green-400">{report.winRate.toFixed(1)}%</p>
+                    <div className="rounded-lg robotic-panel p-4">
+                      <p className="text-xs text-muted uppercase mb-2">Win Rate</p>
+                      <p className="text-2xl font-bold text-accent-green">{report.winRate.toFixed(1)}%</p>
                     </div>
-                    <div className="rounded-lg bg-white/5 p-4">
-                      <p className="text-xs text-gray-500 uppercase mb-2">Profit Factor</p>
-                      <p className="text-2xl font-bold text-blue-400">{report.profitFactor.toFixed(2)}</p>
+                    <div className="rounded-lg robotic-panel p-4">
+                      <p className="text-xs text-muted uppercase mb-2">Profit Factor</p>
+                      <p className="text-2xl font-bold text-accent-green">{report.profitFactor.toFixed(2)}</p>
                     </div>
-                    <div className="rounded-lg bg-white/5 p-4">
-                      <p className="text-xs text-gray-500 uppercase mb-2">Max Drawdown</p>
-                      <p className="text-2xl font-bold text-red-400">{report.maxDrawdown.toFixed(1)}%</p>
+                    <div className="rounded-lg robotic-panel p-4">
+                      <p className="text-xs text-muted uppercase mb-2">Max Drawdown</p>
+                      <p className="text-2xl font-bold text-accent-red">{report.maxDrawdown.toFixed(1)}%</p>
                     </div>
                   </div>
 
                   {/* Total Profit */}
-                  <div className="rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 p-6">
-                    <p className="text-sm text-gray-400 uppercase mb-2">Total Profit (Backtest)</p>
-                    <p className="text-3xl font-bold text-green-400">${report.totalProfit.toLocaleString()}</p>
+                  <div className="rounded-lg bg-accent-green/10 border border-accent-green/30 p-6">
+                    <p className="text-sm text-muted uppercase mb-2">Total Profit (Backtest)</p>
+                    <p className="text-3xl font-bold text-accent-green">${report.totalProfit.toLocaleString()}</p>
                   </div>
                 </div>
 
                 {/* Footer */}
-                <div className="border-t border-white/10 p-6">
+                <div className="border-t border-subtle p-6">
                   <Button
                     variant="secondary"
                     size="lg"
@@ -152,32 +152,32 @@ export default function BacktestPage() {
         >
           <GlassmorphicCard className="p-8 md:p-12">
             <div className="flex items-center gap-4 mb-8">
-              <BarChart3 size={32} className="text-gold-400" />
-              <h3 className="text-2xl font-bold text-white">Performance Analytics</h3>
+              <BarChart3 size={32} className="text-accent-green" />
+              <h3 className="text-2xl font-bold text-foreground">Performance Analytics</h3>
             </div>
 
             <div className="grid gap-8 md:grid-cols-2">
               <div>
-                <h4 className="mb-4 font-semibold text-white">Key Metrics Explained</h4>
-                <ul className="space-y-3 text-sm text-gray-300">
+                <h4 className="mb-4 font-semibold text-foreground">Key Metrics Explained</h4>
+                <ul className="space-y-3 text-sm text-muted">
                   <li>
-                    <strong className="text-gold-400">Win Rate:</strong> Percentage of profitable trades
+                    <strong className="text-accent-green">Win Rate:</strong> Percentage of profitable trades
                   </li>
                   <li>
-                    <strong className="text-gold-400">Profit Factor:</strong> Gross profit divided by gross loss
+                    <strong className="text-accent-green">Profit Factor:</strong> Gross profit divided by gross loss
                   </li>
                   <li>
-                    <strong className="text-gold-400">Max Drawdown:</strong> Largest peak-to-trough decline
+                    <strong className="text-accent-green">Max Drawdown:</strong> Largest peak-to-trough decline
                   </li>
                   <li>
-                    <strong className="text-gold-400">Total Profit:</strong> Net profit from all trades
+                    <strong className="text-accent-green">Total Profit:</strong> Net profit from all trades
                   </li>
                 </ul>
               </div>
 
               <div>
-                <h4 className="mb-4 font-semibold text-white">Report Contents</h4>
-                <ul className="space-y-3 text-sm text-gray-300">
+                <h4 className="mb-4 font-semibold text-foreground">Report Contents</h4>
+                <ul className="space-y-3 text-sm text-muted">
                   <li>✓ Trade history and statistics</li>
                   <li>✓ Equity curve visualization</li>
                   <li>✓ Drawdown analysis</li>

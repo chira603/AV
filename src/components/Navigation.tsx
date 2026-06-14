@@ -8,6 +8,8 @@ import { Container } from './Common';
 
 export const Navigation: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const logoSrc = `${basePath}/logo.png`;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -39,7 +41,14 @@ export const Navigation: React.FC = () => {
       <Container>
         <div className="flex items-center justify-between py-4">
           <Link href="/" className="flex items-center space-x-2">
-            <Image src="/logo.png" alt="AlgoVortex" width={40} height={40} className="h-10 w-10" />
+            <Image
+            src={logoSrc}
+            alt="AlgoVortex"
+            width={40}
+            height={40}
+            className="h-10 w-10"
+            priority
+          />
             <span className="text-2xl font-bold brand">ALGOVORTEX</span>
           </Link>
 

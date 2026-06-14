@@ -230,10 +230,10 @@ export default function ContactPage() {
           viewport={{ once: true }}
         >
           <GlassmorphicCard className="overflow-hidden">
-            <div className="h-96 bg-gradient-to-br from-gold-500/10 to-blue-500/10 flex items-center justify-center">
+            <div className="h-96 bg-accent-green/10 flex items-center justify-center">
               <div className="text-center">
-                <p className="text-gray-400 text-lg">🗺️ Interactive Map</p>
-                <p className="text-gray-500 text-sm mt-2">Coming soon</p>
+                <p className="text-accent-green text-lg">🗺️ Interactive Map</p>
+                <p className="text-muted text-sm mt-2">Coming soon</p>
               </div>
             </div>
           </GlassmorphicCard>

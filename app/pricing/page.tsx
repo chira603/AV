@@ -31,14 +31,14 @@ export default function PricingPage() {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-black via-black to-blue-950/20 py-20">
+    <section className="min-h-screen trading-bg py-20">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <SectionTitle>ALGOVORTEX EA Packages</SectionTitle>
-          <p className="mb-16 max-w-3xl text-center text-lg text-gray-400 mx-auto">
+          <p className="mb-16 max-w-3xl text-center text-lg text-muted mx-auto">
             Choose the perfect plan for your trading needs. All packages include premium support and regular updates.
           </p>
         </motion.div>
@@ -60,27 +60,27 @@ export default function PricingPage() {
             >
               <GlassmorphicCard
                 className={`flex flex-col h-full overflow-hidden transition-all duration-300 ${
-                  selectedPackage === pkg.id ? 'border-gold-500/50 ring-1 ring-gold-500/20' : ''
-                } ${index === 3 ? 'lg:ring-2 lg:ring-gold-500/30' : ''}`}
+                  selectedPackage === pkg.id ? 'border-accent-green/50 ring-1 ring-accent-green/20' : ''
+                } ${index === 3 ? 'lg:ring-2 lg:ring-accent-green/30' : ''}`}
               >
                 {/* Premium Badge */}
                 {index === 3 && (
-                  <div className="bg-gradient-to-r from-gold-500/20 to-blue-500/20 border-b border-gold-500/30 px-6 py-3">
-                    <p className="text-center text-sm font-semibold text-gold-400">MOST POPULAR</p>
+                  <div className="bg-gradient-to-r from-accent-green/10 to-accent-red/10 border-b border-accent-green/30 px-6 py-3">
+                    <p className="text-center text-sm font-semibold text-accent-green">MOST POPULAR</p>
                   </div>
                 )}
 
                 {/* Header */}
-                <div className="border-b border-white/10 p-6">
-                  <h3 className="mb-2 text-2xl font-bold text-white">{pkg.name}</h3>
-                  <p className="text-gray-400">{pkg.licenseKeys} License Key{pkg.licenseKeys > 1 ? 's' : ''}</p>
+                <div className="border-b border-subtle p-6">
+                  <h3 className="mb-2 text-2xl font-bold text-foreground">{pkg.name}</h3>
+                  <p className="text-muted">{pkg.licenseKeys} License Key{pkg.licenseKeys > 1 ? 's' : ''}</p>
                 </div>
 
                 {/* Price */}
-                <div className="bg-gradient-to-r from-gold-500/10 to-transparent px-6 py-8">
+                <div className="bg-accent-green/10 px-6 py-8">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold text-gold-400">${pkg.price}</span>
-                    <span className="text-gray-500">/{pkg.duration}</span>
+                    <span className="text-4xl font-bold text-accent-green">${pkg.price}</span>
+                    <span className="text-muted">/{pkg.duration}</span>
                   </div>
                 </div>
 
@@ -88,14 +88,14 @@ export default function PricingPage() {
                 <div className="flex-1 px-6 py-6 space-y-4">
                   {pkg.features.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <Check size={20} className="text-green-400 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm text-gray-300">{feature}</span>
+                      <Check size={20} className="text-accent-green mt-0.5 flex-shrink-0" />
+                      <span className="text-sm text-muted">{feature}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* CTA Button */}
-                <div className="border-t border-white/10 p-6">
+                <div className="border-t border-subtle p-6">
                   <Link href="/purchase">
                     <Button
                       variant={index === 3 ? 'primary' : 'secondary'}
@@ -113,14 +113,14 @@ export default function PricingPage() {
 
         {/* Special Offer Banner */}
         <motion.div
-          className="rounded-2xl border border-gold-500/30 bg-gradient-to-r from-gold-500/20 via-gold-500/10 to-blue-500/10 p-8 text-center mb-12"
+          className="rounded-2xl border border-accent-green/30 bg-gradient-to-r from-accent-green/10 via-accent-green/10 to-accent-red/10 p-8 text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h3 className="mb-3 text-2xl font-bold text-white">Special Offer</h3>
-          <p className="mb-4 text-lg text-gray-300">
-            Open an account under our referral and receive an additional <span className="text-gold-400 font-bold">10% discount</span>
+          <h3 className="mb-3 text-2xl font-bold text-foreground">Special Offer</h3>
+          <p className="mb-4 text-lg text-muted">
+            Open an account under our referral and receive an additional <span className="text-accent-green font-bold">10% discount</span>
           </p>
           <Button variant="primary">Learn About Referral Program</Button>
         </motion.div>
@@ -133,40 +133,40 @@ export default function PricingPage() {
         >
           <GlassmorphicCard className="overflow-hidden">
             <div className="p-8">
-              <h3 className="mb-8 text-2xl font-bold text-white">Package Comparison</h3>
+              <h3 className="mb-8 text-2xl font-bold text-foreground">Package Comparison</h3>
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-white/10">
-                      <th className="text-left py-4 px-4 text-gray-400 font-semibold">Feature</th>
+                    <tr className="border-b border-subtle">
+                      <th className="text-left py-4 px-4 text-muted font-semibold">Feature</th>
                       {PRICING_PACKAGES.map((pkg) => (
-                        <th key={pkg.id} className="text-center py-4 px-4 text-white font-semibold">
+                        <th key={pkg.id} className="text-center py-4 px-4 text-foreground font-semibold">
                           {pkg.name}
                         </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-white/10 hover:bg-white/5 transition-colors">
-                      <td className="py-4 px-4 text-gray-300">License Keys</td>
+                    <tr className="border-b border-subtle hover:bg-panel transition-colors">
+                      <td className="py-4 px-4 text-muted">License Keys</td>
                       {PRICING_PACKAGES.map((pkg) => (
-                        <td key={pkg.id} className="text-center py-4 px-4 text-white">
+                        <td key={pkg.id} className="text-center py-4 px-4 text-foreground">
                           {pkg.licenseKeys}
                         </td>
                       ))}
                     </tr>
-                    <tr className="border-b border-white/10 hover:bg-white/5 transition-colors">
-                      <td className="py-4 px-4 text-gray-300">Duration</td>
+                    <tr className="border-b border-subtle hover:bg-panel transition-colors">
+                      <td className="py-4 px-4 text-muted">Duration</td>
                       {PRICING_PACKAGES.map((pkg) => (
-                        <td key={pkg.id} className="text-center py-4 px-4 text-white">
+                        <td key={pkg.id} className="text-center py-4 px-4 text-foreground">
                           {pkg.duration}
                         </td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-white/5 transition-colors">
-                      <td className="py-4 px-4 text-gray-300">Supported Pairs</td>
+                    <tr className="hover:bg-panel transition-colors">
+                      <td className="py-4 px-4 text-muted">Supported Pairs</td>
                       {PRICING_PACKAGES.map((pkg) => (
-                        <td key={pkg.id} className="text-center py-4 px-4 text-white">
+                        <td key={pkg.id} className="text-center py-4 px-4 text-foreground">
                           {pkg.pairs.join(', ')}
                         </td>
                       ))}
@@ -185,7 +185,7 @@ export default function PricingPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h3 className="mb-8 text-3xl font-bold text-center text-white">Frequently Asked Questions</h3>
+          <h3 className="mb-8 text-3xl font-bold text-center text-foreground">Frequently Asked Questions</h3>
           <div className="grid gap-6 md:grid-cols-2">
             {[
               {
@@ -206,8 +206,8 @@ export default function PricingPage() {
               },
             ].map((item, idx) => (
               <GlassmorphicCard key={idx} className="p-6">
-                <h4 className="mb-3 font-semibold text-white">{item.q}</h4>
-                <p className="text-gray-400 text-sm">{item.a}</p>
+                <h4 className="mb-3 font-semibold text-foreground">{item.q}</h4>
+                <p className="text-muted text-sm">{item.a}</p>
               </GlassmorphicCard>
             ))}
           </div>

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 
-const PARTICLE_COUNT = 120;
+const PARTICLE_COUNT = 72;
 
 export default function Particles() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -37,6 +37,7 @@ export default function Particles() {
     };
 
     const particles: Particle[] = [];
+    let frame = 0;
 
     function rand(min: number, max: number) {
       return Math.random() * (max - min) + min;
@@ -151,22 +152,24 @@ export default function Particles() {
         ctxEl.restore();
       }
 
-      // draw connecting lines for nearby particles
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
-            const alpha = 0.12 * (1 - dist / 100) * ((a.alpha + b.alpha) / 2);
-            ctxEl.strokeStyle = hexToRgba(gold.trim() || "#ffd700", alpha);
-            ctxEl.lineWidth = 1;
-            ctxEl.beginPath();
-            ctxEl.moveTo(a.x, a.y);
-            ctxEl.lineTo(b.x, b.y);
-            ctxEl.stroke();
+      // draw connecting lines for nearby particles on alternating frames
+      if (frame % 2 === 0) {
+        for (let i = 0; i < particles.length; i += 2) {
+          for (let j = i + 2; j < particles.length; j += 2) {
+            const a = particles[i];
+            const b = particles[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 100) {
+              const alpha = 0.12 * (1 - dist / 100) * ((a.alpha + b.alpha) / 2);
+              ctxEl.strokeStyle = hexToRgba(gold.trim() || "#ffd700", alpha);
+              ctxEl.lineWidth = 1;
+              ctxEl.beginPath();
+              ctxEl.moveTo(a.x, a.y);
+              ctxEl.lineTo(b.x, b.y);
+              ctxEl.stroke();
+            }
           }
         }
       }
@@ -184,6 +187,7 @@ export default function Particles() {
 
     function loop() {
       draw();
+      frame += 1;
       rafRef.current = requestAnimationFrame(loop);
     }
 
